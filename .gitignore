@@ -1,0 +1,50 @@
+# Gradle
+.gradle/
+build/
+out/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Prism / dev runs / datagen
+**/run/
+**/runs/
+**/src/generated/
+**/build/generated/
+
+# IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs / crashes
+*.log
+logs/
+crash-reports/
+hs_err_pid*
+replay_pid*
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.properties
+gradle-local.properties

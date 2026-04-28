@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.leclowndu93150.fabrictabs.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "fabrictabs.refmap.json",
+  "client": [
+    "CreativeScreenAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
