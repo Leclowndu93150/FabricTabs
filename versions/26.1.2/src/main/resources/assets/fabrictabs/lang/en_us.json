@@ -1,3 +1,7 @@
 {
-  "fabrictabs.gui.creativeTabPage": "Page %d / %d"
+  "fabrictabs.gui.creativeTabPage": "Page %d / %d",
+  "fabrictabs.config.style": "Button Style",
+  "fabrictabs.config.title": "Fabric Tabs Settings",
+  "fabrictabs.config.style.MODERN": "Modern",
+  "fabrictabs.config.style.OLD": "Old"
 }

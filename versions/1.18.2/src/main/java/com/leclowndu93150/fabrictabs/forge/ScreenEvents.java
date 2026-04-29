@@ -35,10 +35,11 @@ public final class ScreenEvents {
         event.removeListener(prev);
         event.removeListener(next);
 
+        Style style = Config.style();
         int x = prevX + 171;
         int y = prevY + 54;
 
-        event.addListener(new PageButton(x, y, PageButton.Direction.PREVIOUS, screen));
-        event.addListener(new PageButton(x + 11, y, PageButton.Direction.NEXT, screen));
+        event.addListener(new PageButton(x, y, PageButton.Direction.PREVIOUS, style, screen));
+        event.addListener(new PageButton(x + style.width, y, PageButton.Direction.NEXT, style, screen));
     }
 }

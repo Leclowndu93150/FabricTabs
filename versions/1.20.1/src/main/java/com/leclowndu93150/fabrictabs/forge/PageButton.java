@@ -5,23 +5,22 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.gui.CreativeTabsScreenPage;
 
 import java.util.List;
 import java.util.function.Supplier;
 
 public class PageButton extends Button {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("fabrictabs", "textures/gui/creative_buttons.png");
-
     private final CreativeModeInventoryScreen screen;
     private final Direction direction;
+    private final Style style;
     private final Supplier<List<CreativeTabsScreenPage>> pagesSupplier;
 
-    public PageButton(int x, int y, Direction direction, CreativeModeInventoryScreen screen, Supplier<List<CreativeTabsScreenPage>> pagesSupplier) {
-        super(x, y, 11, 12, Component.literal(direction == Direction.NEXT ? ">" : "<"), b -> {}, DEFAULT_NARRATION);
+    public PageButton(int x, int y, Direction direction, Style style, CreativeModeInventoryScreen screen, Supplier<List<CreativeTabsScreenPage>> pagesSupplier) {
+        super(x, y, style.width, 12, Component.literal(direction == Direction.NEXT ? ">" : "<"), b -> {}, DEFAULT_NARRATION);
         this.screen = screen;
         this.direction = direction;
+        this.style = style;
         this.pagesSupplier = pagesSupplier;
     }
 
@@ -50,9 +49,9 @@ public class PageButton extends Button {
         this.visible = pages.size() > 1;
         if (!this.visible) return;
 
-        int u = active && this.isHovered() ? 22 : 0;
+        int u = active && this.isHovered() ? style.hoverU : 0;
         int v = active ? 0 : 12;
-        graphics.blit(TEXTURE, this.getX(), this.getY(), u + (direction == Direction.NEXT ? 11 : 0), v, 11, 12, 256, 256);
+        graphics.blit(style.texture, this.getX(), this.getY(), u + (direction == Direction.NEXT ? style.width : 0), v, style.width, 12, 256, 256);
 
         if (this.isHovered()) {
             graphics.renderTooltip(

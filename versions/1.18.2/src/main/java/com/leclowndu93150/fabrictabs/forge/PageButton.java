@@ -8,19 +8,18 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.resources.ResourceLocation;
 
 public class PageButton extends Button {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("fabrictabs", "textures/gui/creative_buttons.png");
-
     private final CreativeModeInventoryScreen screen;
     private final Direction direction;
+    private final Style style;
 
-    public PageButton(int x, int y, Direction direction, CreativeModeInventoryScreen screen) {
-        super(x, y, 11, 12, new TextComponent(direction == Direction.NEXT ? ">" : "<"),
+    public PageButton(int x, int y, Direction direction, Style style, CreativeModeInventoryScreen screen) {
+        super(x, y, style.width, 12, new TextComponent(direction == Direction.NEXT ? ">" : "<"),
                 b -> {}, NO_TOOLTIP);
         this.screen = screen;
         this.direction = direction;
+        this.style = style;
     }
 
     @Override
@@ -46,11 +45,11 @@ public class PageButton extends Button {
 
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.setShaderTexture(0, TEXTURE);
+        RenderSystem.setShaderTexture(0, style.texture);
 
-        int u = active && this.isHoveredOrFocused() ? 22 : 0;
+        int u = active && this.isHoveredOrFocused() ? style.hoverU : 0;
         int v = active ? 0 : 12;
-        this.blit(pose, this.x, this.y, u + (direction == Direction.NEXT ? 11 : 0), v, 11, 12);
+        this.blit(pose, this.x, this.y, u + (direction == Direction.NEXT ? style.width : 0), v, style.width, 12);
 
         if (this.isHoveredOrFocused()) {
             screen.renderTooltip(pose,

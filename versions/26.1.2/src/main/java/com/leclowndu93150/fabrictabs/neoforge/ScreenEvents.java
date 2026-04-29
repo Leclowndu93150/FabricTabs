@@ -9,7 +9,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
-@EventBusSubscriber(modid = FabricTabs.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = FabricTabs.MODID, value = Dist.CLIENT)
 public final class ScreenEvents {
 
     @SubscribeEvent
@@ -35,10 +35,11 @@ public final class ScreenEvents {
         event.removeListener(prev);
         event.removeListener(next);
 
+        Style style = Config.style();
         int x = prevX + 171;
         int y = prevY + 54;
 
-        event.addListener(new PageButton(x, y, PageButton.Direction.PREVIOUS, screen, () -> pages));
-        event.addListener(new PageButton(x + 11, y, PageButton.Direction.NEXT, screen, () -> pages));
+        event.addListener(new PageButton(x, y, PageButton.Direction.PREVIOUS, style, screen, () -> pages));
+        event.addListener(new PageButton(x + style.width, y, PageButton.Direction.NEXT, style, screen, () -> pages));
     }
 }

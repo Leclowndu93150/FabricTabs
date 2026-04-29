@@ -55,16 +55,12 @@ prism {
 
         curseforge {
             accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
-            projectId = ""
+            projectId = "1528495"
         }
 
         modrinth {
             accessToken = providers.environmentVariable("MODRINTH_TOKEN")
             projectId = ""
-        }
-
-        github {
-            repository = "Leclowndu93150/fabrictabs"
         }
     }
 }
